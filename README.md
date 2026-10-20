@@ -15,6 +15,7 @@ Personal Claude Code skills.
 Skills copied from other people's repos, kept here for convenience. Credit and licence belong to the original authors.
 
 - **`bro/`** — Restate the last message in plain language, no jargon. By [Dillon Mulroy](https://github.com/dmmulroy), from [dmmulroy/skills](https://github.com/dmmulroy/skills/blob/main/bro/SKILL.md) (MIT).
+- **`herdr/`** — Control Herdr panes, workspaces, commands, and coding agents. Official [Herdr skill, v0.7.5](https://github.com/herdrdev/herdr/blob/v0.7.5/SKILL.md), matching the installed CLI release (AGPL-3.0-or-later; see `herdr/LICENSE`).
 
 ## Install
 
