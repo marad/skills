@@ -1,7 +1,6 @@
 ---
 name: what-now 
-description: Asks the agent for recommendation for next steps.
-disable-model-invocation: true
+description: Asks the agent for recommendation for next steps. 
 ---
 
 <task>

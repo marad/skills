@@ -2,7 +2,6 @@
 name: verify 
 argument-hint: "Which PR?"
 description: Verifies that the change in PR is ready to merge.
-disable-model-invocation: true
 ---
 
 <task>
