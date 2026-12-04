@@ -64,8 +64,12 @@ pub fn greet(name: string): string {
 ```chi
 val double = { x: int -> x * 2 }
 val add = { a, b -> a + b }       // types inferred
-val thunk = { "hello" }           // no-arg lambda
+val thunk = { -> "hello" }        // no-arg lambda
 ```
+
+Without `->`, `{ ... }` is a lambda only where a function is expected
+(an argument, a trailing lambda). Elsewhere, e.g. `val x = { "hello" }`,
+it is a block: it runs immediately and `x` is `"hello"`.
 
 ### Trailing lambda syntax
 
