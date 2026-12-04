@@ -190,6 +190,11 @@ fn map[T, R](arr: array[T], f: (T) -> R): array[R] { ... }
 type Pair[A, B] = { first: A, second: B }
 ```
 
+Type parameters live in declarations and type references only. At a call
+site the type arguments come from inference or an annotated binding:
+`val m: Map[string, int] = emptyMap()`. `x[...](...)` always indexes `x`
+and calls the element, so `id[int](5)` does not compile.
+
 ### Algebraic effects
 
 Effects are Chi's unique approach to side effects. Define, invoke inside `handle`, handle with `resume`:
@@ -336,8 +341,8 @@ All stdlib modules use the `std/` prefix. Import specific functions.
 | `std/lang.array`  | `size`, `push`, `pop`, `map`, `fold`, `reduce`, `sort`, `sortWith`, `reverse`, `any`, `all`, `count`, `indexOf`, `forEach`, `first`, `last`, `isEmpty`, `sum`, `joinToStringWithSeparator`, `intersperse` |
 | `std/lang.string` | `len`, `find`, `substring`, `toLower`, `toUpper`, `trim`, `replace`, `replaceAll`, `split`, `contains`, `startsWith`, `endsWith`, `isEmpty`, `reverse`, `toInt`, `codePoints`                             |
 | `std/lang.option` | `Option[T]` (= `T \| unit`), `valueOr`, `ifPresent`, `orElse`, `map`                                                                                                                                      |
-| `std/lang.map`    | `emptyMap[K,V]()`, `put`, `get`, `getOrDefault`, `size`, `forEach`, `keys`, `values`, `mapValues`                                                                                                         |
-| `std/lang.set`    | `emptySet[T]()`, `add`, `remove`, `contains`, `size`, `toArray`, `fromArray`                                                                                                                              |
+| `std/lang.map`    | `emptyMap()`, `put`, `get`, `getOrDefault`, `size`, `forEach`, `keys`, `values`, `mapValues`                                                                                                         |
+| `std/lang.set`    | `emptySet()`, `add`, `remove`, `contains`, `size`, `toArray`, `fromArray`                                                                                                                              |
 | `std/math`        | `abs`, `min`, `max`, `pow`, `sqrt`, `floor`, `ceil`, `sin`, `cos`, `tan`, `pi`                                                                                                                            |
 | `std/math.random` | `seed`, `randomInt`, `randomFloat`                                                                                                                                                                        |
 | `std/io`          | `readLine`                                                                                                                                                                                                |
