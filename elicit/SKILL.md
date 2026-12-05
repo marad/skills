@@ -15,7 +15,7 @@ The core contract: **the user closes a topic, never you.** You may propose closi
 
 ### 1. Agenda
 
-Open with the list of **load-bearing topics that genuinely require the user's choice** (as the agenda strip of the first card, when the host renders HTML) — titles only, one line each, no question content yet. Each title names the problem in the user's terms ("Who loses the last item in stock?"), not the mechanism ("Reservation strategy"). This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
+Open with the list of **load-bearing topics that genuinely require the user's choice** (as the agenda frame before the first card, when the host renders HTML) — titles only, one line each, no question content yet. Each title names the problem in the user's terms ("Who loses the last item in stock?"), not the mechanism ("Reservation strategy"). This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
 
 Order for human cognitive flow, not for your bookkeeping: related topics go next to each other, so the user never has to drop a mental context and pick it back up later. Within that, put topics whose answers inform later ones first.
 
@@ -39,27 +39,34 @@ Stay on the current topic by default, but follow the thread, not the list:
 
 ### The card
 
-The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question, at a **glance**, with everything visible at once. Its parts, top to bottom:
+The user can only decide once they see the problem the decision solves. The card shows one decision so that within ten seconds the user knows what is being decided, why it comes up, how the options differ, and what you recommend. Everything is visible at once; the card is static.
 
-1. **Agenda strip**, on the first topic's card and whenever the agenda changes: the numbered titles, the current one highlighted. A finding that adds or drops a topic is one line under the strip. The agenda lives in the card because the host shows the card above the chat text.
-2. **Problem.** One or two plain sentences with real values, as you would say it to a colleague: what happens today, with the code or numbers that show it ("`val x: List` is now an error. Does that also hold for `l is Nil` and `l as Cons`?"). State the problem directly; no invented people, no "Ania has a list and…" framing.
-3. **Options, stacked.** One block per option, all visible: the option name, then 2–4 lines showing what happens under it, then one cost line. Every block uses the same lines in the same order, so the eye compares them row by row. The lines follow the problem's shape:
-   - code behaviour: what is written and what comes out (`s.len()` → `7`), in mono;
-   - events or a race: one line per step, starting with a time;
-   - quantities, thresholds, growth: a chart.
-   Colour marks only the lines where the options differ: green for what this option gains, red for what it costs. Lines that read the same in every option stay neutral. The cost line says the price in plain words, build cost included only where it differs ("type checker only" vs "type checker, code generator and runtime").
-4. **Why now.** One sentence: which later topics this answer unlocks.
-5. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off. Every reason points at a line the card shows.
+Parts, top to bottom:
 
-Identifiers live only inside the option lines, as code. Every other line of the card names things in plain words: no function or constant names, no issue numbers, no file paths.
+1. **Counter and title.** "Temat X/Y" in small muted text, then the decision as a question, at most 10 words, large. The options are answers to this question ("Kiedy rezerwujemy ostatnią sztukę?" → "Przy dodaniu do koszyka" / "Przy płatności").
+2. **Context.** At most two sentences, 35 words, no code: what the change gives its user (what they can write or will see once it lands), and why this decision comes up in it. Say it plainly, as to a colleague; no invented people, no tour of the internals.
+3. **Shared example.** One mono block, at most two lines: the input every option runs on, and what happens today when that is the problem.
+4. **Options.** Two or three, at most four, each exactly four lines:
+   - name, at most 6 words, phrased as an answer to the title;
+   - result: the shared example under this option, mono, at most 50 characters;
+   - `+` line, at most 12 words;
+   - `−` line, at most 12 words.
+   A line that would read the same in every option goes nowhere; the comparison lives in what differs. Implementation cost goes in a `+`/`−` line, in plain words, only where it differs between options.
+5. **Recommendation.** One sentence, at most 25 words, starting "Polecam X." Its reason points at a line on the card (the example or a `+`/`−` line). When the answer unlocks or removes a later topic, add that as one clause here.
 
-Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its layout and styles, replace the content. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The card is static: a toggle or tab hides the comparison behind a click. Add interaction only when a static card cannot show the problem, such as a slider over a threshold whose effect the user needs to feel. The markdown card (the same blocks as short lists) is for hosts with no HTML renderer.
+Colour: `--success` and `--destructive` colour only the `+` and `−` glyphs; option text stays in the foreground colour, so no option reads as "the red one". `--primary` marks only the recommendation: the recommended option's left border, its "polecam" badge, and the "Polecam X." label.
 
-The card is the whole turn. The chat text below it is one line: the question, repeated from the card. The user answers in chat.
+Plain words everywhere outside the mono lines: no function or constant names, no issue numbers, no file paths. No tables, no toggles or tabs; add interaction only when a static card cannot show the problem, such as a slider over a threshold.
+
+Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and structure, replace the content. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The markdown card (the same parts as short lines) is for hosts with no HTML renderer.
+
+**The agenda frame.** The host shows rendered frames above the chat text, in call order. So on the first topic, and whenever the agenda changes, render the agenda as its own frame *before* the card, from `agenda-example.html`: a vertical numbered list, the current topic bold, closed topics muted, and at most one plain line per topic added or dropped. Later topics with an unchanged agenda get no agenda frame.
+
+The frames are the whole turn. The chat text below them is one line: "Temat X/Y: <title>". The user answers in chat.
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when `html_preview` reports a `contentHeight` of at most 650 at the default width, and the user could restate the problem from the card alone, without your earlier turns. Over 650: cut words, never the option lines.
+Done when `html_preview` reports a card `contentHeight` of at most 580 at the default width, every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, and the user could restate the decision from the card alone, without your earlier turns. Over 580: cut context and `+`/`−` words, never the result lines.
 
 ### 3. Propose closing
 
