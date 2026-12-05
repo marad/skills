@@ -1,0 +1,38 @@
+<style>
+.c{background:var(--card);border:1px solid var(--primary);border-radius:var(--radius);padding:16px;display:grid;gap:12px;font-family:var(--font-sans);font-size:13px;line-height:1.45}
+h3{margin:0;font-size:15px}
+.cnt{color:var(--muted-foreground);font-weight:400;font-size:12px;margin-right:6px}
+.prob{font-size:14px}
+.tg{display:flex;gap:6px}
+.tg button{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--foreground);cursor:pointer}
+.tg button.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.tl{display:grid;grid-template-columns:52px 64px 1fr;gap:6px 10px;align-items:center;background:var(--background);border-radius:var(--radius);padding:12px 14px}
+.tm{font:12px var(--font-mono);color:var(--muted-foreground)}
+.who{font-weight:600}
+.ok{color:var(--success)} .bad{color:var(--destructive)}
+.cost{background:var(--warning-surface,var(--secondary));border-radius:var(--radius);padding:8px 12px;font-size:12px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px}
+.row b{color:var(--muted-foreground);font-weight:500}
+.q{font-weight:600;font-size:14px;border-top:1px solid var(--border);padding-top:10px}
+</style>
+<div class="c">
+ <h3><span class="cnt">3/7</span>Kiedy rezerwujemy towar?</h3>
+ <div class="prob">Została <b>1 sztuka</b>. Ania i Bartek kupują ją w tej samej minucie. Ktoś musi przegrać. Pytanie: kto i kiedy się o tym dowie.</div>
+ <div class="tg"><button class="on" data-v="0">rezerwacja przy koszyku</button><button data-v="1">rezerwacja przy płatności</button></div>
+ <div class="tl" id="tl"></div>
+ <div class="cost" id="cost"></div>
+ <div class="row"><b>Dlaczego pytam teraz</b><span>Decyduje, czy koszyk musi rozmawiać z magazynem. Od tego zależą pytania 4 (czas blokady) i 5 (zwroty).</span></div>
+ <div class="row"><b>Moja rekomendacja</b><span>Przy koszyku. Sztuka zablokowana na kwadrans boli mniej niż odmowa po wpisaniu karty.</span></div>
+ <div class="q">Która porażka jest dla Ciebie akceptowalna?</div>
+</div>
+<script>
+const V=[
+ {rows:[["10:00","Ania","dodaje do koszyka → sztuka zarezerwowana","ok"],["10:01","Bartek","dodaje do koszyka → „brak towaru”","bad"],["10:05","Ania","płaci","ok"]],
+  cost:"Koszt: Bartek wie od razu. Ale gdy Ania porzuci koszyk, sztuka jest zablokowana 15 min i nikt jej nie kupi."},
+ {rows:[["10:00","Ania","dodaje do koszyka","ok"],["10:01","Bartek","dodaje do koszyka","ok"],["10:05","Ania","płaci → sztuka sprzedana","ok"],["10:06","Bartek","wpisuje kartę → odmowa","bad"]],
+  cost:"Koszt: nic nie blokuje towaru. Ale Bartek dowiaduje się o porażce na samym końcu, po wpisaniu karty."}];
+const tl=document.getElementById('tl'),cost=document.getElementById('cost');
+function show(i){tl.innerHTML=V[i].rows.map(r=>`<span class="tm">${r[0]}</span><span class="who">${r[1]}</span><span class="${r[3]}">${r[2]}</span>`).join('');cost.textContent=V[i].cost;
+ document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===i));}
+document.querySelectorAll('.tg button').forEach(b=>b.onclick=()=>show(+b.dataset.v));show(0);
+</script>

@@ -42,17 +42,17 @@ Stay on the current topic by default, but follow the thread, not the list:
 The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question, at a **glance**: the picture carries the comparison, words only label it. Its parts, in this order:
 
 1. **Scenario.** One concrete case with named actors and real values, in one or two sentences: what someone does, and what goes wrong today. The scenario comes before any domain term.
-2. **The scenario replayed under each option.** One picture, the options side by side or behind a toggle. Each option shows what the actor *observes*: what they write, what they see, who wins, who pays, when they find out. Pick the picture by the problem's shape:
-   - sequence of events or race: timeline, one row per actor step;
-   - code behaviour: the same snippet with its output under each option;
-   - structure or dependencies: box-and-arrow diagram;
-   - trade-off across several criteria: table, options × consequences;
-   - quantities, thresholds, growth: chart.
-   Build cost (which files, repos, modules change) gets one line per option, and only where it differs between options.
+2. **The scenario replayed under each option.** A toggle with one button per option; the active option replays the scenario as a short story of 2–5 lines: *actor → what they do → what happens*, the good outcome in green, the bad one in red. The user reads one story at a time and flips to compare. Under the story, one **cost line** per option: what this option costs the actor ("Bartek finds out only after entering his card"). The story's shape follows the problem:
+   - events or a race: each line starts with a time;
+   - code behaviour: each line is what the user writes and what comes out (`s.len()` → `7`), in mono;
+   - quantities, thresholds, growth: a chart or a slider instead of lines.
+   Tables and option × criteria grids make the user do the comparison themselves; the story does it for them. Build cost is part of the cost line, only where it differs between options, in plain words ("the type checker only" vs "type checker, code generator and runtime").
 3. **Why now.** One sentence: which later topics this answer unlocks.
-4. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the picture shows. A reason that needs a name the card never showed (an identifier, an issue number, an invariant) belongs in the picture first, or out.
+4. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the picture shows.
 
-The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. In T3 Code those are the `mcp__t3-code__html_preview` and `mcp__t3-code__html_render` tools, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The chat text below the card is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (a table, a mermaid diagram, an ASCII timeline) is for hosts with no HTML renderer.
+Identifiers live only inside the story lines, as code the user would write. Every other line of the card (scenario, cost, why now, recommendation) names things in plain words: no function or constant names, no issue numbers, no file paths.
+
+The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its layout, styles and toggle script, replace the content. "Why now" and "Recommendation" stay label rows as there; the question closes the card. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The chat text below the card is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda: one short title per line, no commentary. Interactivity serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (the same story per option as a short list, or an ASCII timeline) is for hosts with no HTML renderer.
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
