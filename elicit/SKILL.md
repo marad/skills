@@ -15,7 +15,7 @@ The core contract: **the user closes a topic, never you.** You may propose closi
 
 ### 1. Agenda
 
-Open with the list of **load-bearing topics that genuinely require the user's choice** — titles only, one line each, no question content yet. This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
+Open with the list of **load-bearing topics that genuinely require the user's choice** — titles only, one line each, no question content yet. Each title names the problem in the user's terms ("Who loses the last item in stock?"), not the mechanism ("Reservation strategy"). This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
 
 Order for human cognitive flow, not for your bookkeeping: related topics go next to each other, so the user never has to drop a mental context and pick it back up later. Within that, put topics whose answers inform later ones first.
 
@@ -27,13 +27,7 @@ A single complex topic is a valid agenda of one. The per-topic rules below still
 
 Take the first open topic. When you know the total — i.e. the agenda is fixed — **prefix it with its position: "Topic X/Y"** (X = current topic, Y = total), so the user can see how much is left. If the agenda is still open-ended and you cannot yet name Y, skip the counter rather than guess; resume it once the scope is fixed. When the agenda changes mid-conversation (a topic added, dropped, or merged), the counter follows the new total — say so when it shifts.
 
-Open it with context, not a bare question:
-
-- **Why you are asking** — what depends on the answer.
-- **What options you see** and what each implies downstream.
-- **Your own opinion** — what you would pick and why.
-
-Then ask, openly. This is an exchange of views, not an interrogation: the user reacts to your take, asks back, pushes; you answer their questions, refine, push back when you disagree.
+Open it with a **card** (below), then ask, openly. This is an exchange of views, not an interrogation: the user reacts to your take, asks back, pushes; you answer their questions, refine, push back when you disagree.
 
 If the user identifies the topic as implementation-level or already settled, accept that classification. Summarize it as delegated/settled, close the topic, and do not split it into lower-level follow-up questions. Only a newly revealed load-bearing consequence reopens the gate.
 
@@ -42,6 +36,27 @@ Stay on the current topic by default, but follow the thread, not the list:
 - **If the discussion naturally leads into a later agenda item**, take that item next — announce the reorder ("this leads straight into topic 4, let's take it now") instead of snapping back to the original order. Order is in service of context; never make the user drop a train of thought just to honor the list.
 - **If the user jumps to another topic**, follow them. The agenda serves the user, not the other way around.
 - **If the user's answer touches a later topic in passing**, note it ("that settles part of topic 3") and continue the current one. When you later reach that topic, start from what was already said — summarize it and confirm, do not re-ask from scratch.
+
+### The card
+
+The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question. Its parts, in this order:
+
+1. **Problem as a scenario.** One concrete case with named actors and real values: what happens, and what goes wrong without a decision. The scenario comes before any domain term.
+2. **Shown, not told.** Pick the form that carries the problem's shape:
+   - sequence of events or race: timeline, one row per actor step;
+   - structure or dependencies: box-and-arrow diagram;
+   - trade-off across several criteria: table, options × consequences;
+   - quantities, thresholds, growth: chart;
+   - meaning of a term or boundary: two contrasting examples side by side.
+3. **Options as outcomes.** Replay the same scenario under each option: who wins, who pays, and when they find out.
+4. **Why now.** What depends on this answer: the later topics and parts of the design it unlocks.
+5. **Recommendation and one question.** What you would pick and why, then a single question phrased as the trade-off ("Which failure is acceptable?").
+
+Outside the visual, the card carries a few sentences. When the host can render HTML inline (T3 Code: `html_preview`, then `html_render`), build the card as one page. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. Without an HTML renderer, build the card in markdown: a table, a mermaid diagram, or an ASCII timeline.
+
+Size the card to the gap. A question about something the user already sees needs one line. A decision whose problem they have not yet seen gets the full card.
+
+Done when the user could restate the problem from the card alone, without your earlier turns.
 
 ### 3. Propose closing
 
