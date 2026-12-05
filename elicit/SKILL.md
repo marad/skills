@@ -50,9 +50,9 @@ The user can only decide once they see the problem the decision solves. The card
    - meaning of a term or boundary: two contrasting examples side by side.
 3. **Options as outcomes.** Replay the same scenario under each option: who wins, who pays, and when they find out.
 4. **Why now.** What depends on this answer: the later topics and parts of the design it unlocks.
-5. **Recommendation and one question.** What you would pick and why, then a single question phrased as the trade-off ("Which failure is acceptable?").
+5. **Recommendation and one question.** What you would pick and why, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the card shows: an outcome from part 3, a row in the table. A reason that needs a name the card never showed (an identifier, an issue number, an invariant) belongs in the card first, or out.
 
-Outside the visual, the card carries a few sentences. When the host can render HTML inline (T3 Code: `html_preview`, then `html_render`), build the card as one page. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. Without an HTML renderer, build the card in markdown: a table, a mermaid diagram, or an ASCII timeline.
+The card is the whole turn. When the host can render HTML inline (T3 Code: `html_preview`, then `html_render`; pass the page inline as `html`), all five parts go on one page, and the chat text below it is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. Without an HTML renderer, build the card in markdown: a table, a mermaid diagram, or an ASCII timeline.
 
 Size the card to the gap. A question about something the user already sees needs one line. A decision whose problem they have not yet seen gets the full card.
 
