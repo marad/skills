@@ -52,9 +52,9 @@ The user can only decide once they see the problem the decision solves. The card
 4. **Why now.** What depends on this answer: the later topics and parts of the design it unlocks.
 5. **Recommendation and one question.** What you would pick and why, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the card shows: an outcome from part 3, a row in the table. A reason that needs a name the card never showed (an identifier, an issue number, an invariant) belongs in the card first, or out.
 
-The card is the whole turn. When the host can render HTML inline (T3 Code: `html_preview`, then `html_render`; pass the page inline as `html`), all five parts go on one page, and the chat text below it is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. Without an HTML renderer, build the card in markdown: a table, a mermaid diagram, or an ASCII timeline.
+The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. In T3 Code those are the `mcp__t3-code__html_preview` and `mcp__t3-code__html_render` tools, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. All five parts go on that page, and the chat text below it is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (a table, a mermaid diagram, an ASCII timeline) is for hosts with no HTML renderer.
 
-Size the card to the gap. A question about something the user already sees needs one line. A decision whose problem they have not yet seen gets the full card.
+Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
 Done when the user could restate the problem from the card alone, without your earlier turns.
 
