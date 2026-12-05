@@ -39,24 +39,24 @@ Stay on the current topic by default, but follow the thread, not the list:
 
 ### The card
 
-The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question. Its parts, in this order:
+The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question, at a **glance**: the picture carries the comparison, words only label it. Its parts, in this order:
 
-1. **Problem as a scenario.** One concrete case with named actors and real values: what happens, and what goes wrong without a decision. The scenario comes before any domain term.
-2. **Shown, not told.** Pick the form that carries the problem's shape:
+1. **Scenario.** One concrete case with named actors and real values, in one or two sentences: what someone does, and what goes wrong today. The scenario comes before any domain term.
+2. **The scenario replayed under each option.** One picture, the options side by side or behind a toggle. Each option shows what the actor *observes*: what they write, what they see, who wins, who pays, when they find out. Pick the picture by the problem's shape:
    - sequence of events or race: timeline, one row per actor step;
+   - code behaviour: the same snippet with its output under each option;
    - structure or dependencies: box-and-arrow diagram;
    - trade-off across several criteria: table, options × consequences;
-   - quantities, thresholds, growth: chart;
-   - meaning of a term or boundary: two contrasting examples side by side.
-3. **Options as outcomes.** Replay the same scenario under each option: who wins, who pays, and when they find out.
-4. **Why now.** What depends on this answer: the later topics and parts of the design it unlocks.
-5. **Recommendation and one question.** What you would pick and why, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the card shows: an outcome from part 3, a row in the table. A reason that needs a name the card never showed (an identifier, an issue number, an invariant) belongs in the card first, or out.
+   - quantities, thresholds, growth: chart.
+   Build cost (which files, repos, modules change) gets one line per option, and only where it differs between options.
+3. **Why now.** One sentence: which later topics this answer unlocks.
+4. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the picture shows. A reason that needs a name the card never showed (an identifier, an issue number, an invariant) belongs in the picture first, or out.
 
-The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. In T3 Code those are the `mcp__t3-code__html_preview` and `mcp__t3-code__html_render` tools, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. All five parts go on that page, and the chat text below it is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity on the page serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (a table, a mermaid diagram, an ASCII timeline) is for hosts with no HTML renderer.
+The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. In T3 Code those are the `mcp__t3-code__html_preview` and `mcp__t3-code__html_render` tools, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The chat text below the card is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda, titles only. Interactivity serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (a table, a mermaid diagram, an ASCII timeline) is for hosts with no HTML renderer.
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when the user could restate the problem from the card alone, without your earlier turns.
+Done when `html_preview` reports a `contentHeight` of at most 600 at the default width, and the user could restate the problem from the card alone, without your earlier turns. Over 600: cut words, never the picture.
 
 ### 3. Propose closing
 
