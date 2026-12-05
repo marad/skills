@@ -45,14 +45,14 @@ Parts, top to bottom:
 
 1. **Counter and title.** "Temat X/Y" in small muted text, then the decision as a question, at most 10 words, large. The options are answers to this question ("Kiedy rezerwujemy ostatnią sztukę?" → "Przy dodaniu do koszyka" / "Przy płatności").
 2. **Context.** At most two sentences, 35 words, no code: what the change gives its user (what they can write or will see once it lands), and why this decision comes up in it. Say it plainly, as to a colleague; no invented people, no tour of the internals.
-3. **Shared example.** One mono block, at most two lines: the input every option runs on, and what happens today when that is the problem.
+3. **Shared example.** One mono block, at most two lines: the input every option runs on, and its outcome when nobody decides: what happens today, or what the change does to it (`r is Ok` → rejected, `Ok` needs 1 type argument). The outcome is the problem; an input without one is not an example.
 4. **Options.** Two or three, at most four, each exactly four lines:
    - name, at most 6 words, phrased as an answer to the title;
    - result: the shared example under this option, mono, at most 50 characters;
    - `+` line, at most 12 words;
    - `−` line, at most 12 words.
-   A line that would read the same in every option goes nowhere; the comparison lives in what differs. Implementation cost goes in a `+`/`−` line, in plain words, only where it differs between options.
-5. **Recommendation.** One sentence, at most 25 words, starting "Polecam X." Its reason points at a line on the card (the example or a `+`/`−` line). When the answer unlocks or removes a later topic, add that as one clause here.
+   Every `+`/`−` is concrete: a count ("40 checks in the standard library"), a named case ("a value of type `any`"), or a short mono fragment. A line you cannot make concrete is a guess: look the fact up, or drop the line. A line that would read the same in every option goes nowhere; the comparison lives in what differs. Implementation cost goes in a `+`/`−` line, in plain words, only where it differs between options.
+5. **Recommendation.** One sentence, at most 25 words, starting "Polecam X." Its reason points at a line on the card (the example or a `+`/`−` line). The fact it rests on (a language rule, a runtime property, a count) is itself on the card, in the context, the example or a `+`/`−` line. When the answer unlocks or removes a later topic, add that as one clause here.
 
 Colour: `--success` and `--destructive` colour only the `+` and `−` glyphs; option text stays in the foreground colour, so no option reads as "the red one". `--primary` marks only the recommendation: the recommended option's left border, its "polecam" badge, and the "Polecam X." label.
 
@@ -66,7 +66,7 @@ The frames are the whole turn. The chat text below them is one line: "Temat X/Y:
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when `html_preview` reports a card `contentHeight` of at most 580 at the default width, every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, and the user could restate the decision from the card alone, without your earlier turns. Over 580: cut context and `+`/`−` words, never the result lines.
+Done when `html_preview` reports a card `contentHeight` of at most 580 at the default width, every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the shared example shows an outcome, every `+`/`−` carries a count, a case or code, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. Over 580: cut context and `+`/`−` words, never the result lines.
 
 ### 3. Propose closing
 
