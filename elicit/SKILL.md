@@ -15,7 +15,7 @@ The core contract: **the user closes a topic, never you.** You may propose closi
 
 ### 1. Agenda
 
-Open with the list of **load-bearing topics that genuinely require the user's choice** — titles only, one line each, no question content yet. Each title names the problem in the user's terms ("Who loses the last item in stock?"), not the mechanism ("Reservation strategy"). This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
+Open with the list of **load-bearing topics that genuinely require the user's choice** (as the agenda strip of the first card, when the host renders HTML) — titles only, one line each, no question content yet. Each title names the problem in the user's terms ("Who loses the last item in stock?"), not the mechanism ("Reservation strategy"). This shows the user the scope of the conversation. Do not put implementation details, timing constants, internal error/status representation, concrete dependencies hidden behind ports, or test mechanics on the agenda; those are delegated choices.
 
 Order for human cognitive flow, not for your bookkeeping: related topics go next to each other, so the user never has to drop a mental context and pick it back up later. Within that, put topics whose answers inform later ones first.
 
@@ -39,24 +39,27 @@ Stay on the current topic by default, but follow the thread, not the list:
 
 ### The card
 
-The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question, at a **glance**: the picture carries the comparison, words only label it. Its parts, in this order:
+The user can only decide once they see the problem the decision solves. The card puts that problem in front of them before the question, at a **glance**, with everything visible at once. Its parts, top to bottom:
 
-1. **Scenario.** One concrete case with named actors and real values, in one or two sentences: what someone does, and what goes wrong today. The scenario comes before any domain term.
-2. **The scenario replayed under each option.** A toggle with one button per option; the active option replays the scenario as a short story of 2–5 lines: *actor → what they do → what happens*, the good outcome in green, the bad one in red. The user reads one story at a time and flips to compare. Under the story, one **cost line** per option: what this option costs the actor ("Bartek finds out only after entering his card"). The story's shape follows the problem:
-   - events or a race: each line starts with a time;
-   - code behaviour: each line is what the user writes and what comes out (`s.len()` → `7`), in mono;
-   - quantities, thresholds, growth: a chart or a slider instead of lines.
-   Tables and option × criteria grids make the user do the comparison themselves; the story does it for them. Build cost is part of the cost line, only where it differs between options, in plain words ("the type checker only" vs "type checker, code generator and runtime").
-3. **Why now.** One sentence: which later topics this answer unlocks.
-4. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off ("Which failure is acceptable?"). Every reason points at something the picture shows.
+1. **Agenda strip**, on the first topic's card and whenever the agenda changes: the numbered titles, the current one highlighted. A finding that adds or drops a topic is one line under the strip. The agenda lives in the card because the host shows the card above the chat text.
+2. **Problem.** One or two plain sentences with real values, as you would say it to a colleague: what happens today, with the code or numbers that show it ("`val x: List` is now an error. Does that also hold for `l is Nil` and `l as Cons`?"). State the problem directly; no invented people, no "Ania has a list and…" framing.
+3. **Options, stacked.** One block per option, all visible: the option name, then 2–4 lines showing what happens under it, then one cost line. Every block uses the same lines in the same order, so the eye compares them row by row. The lines follow the problem's shape:
+   - code behaviour: what is written and what comes out (`s.len()` → `7`), in mono;
+   - events or a race: one line per step, starting with a time;
+   - quantities, thresholds, growth: a chart.
+   Colour marks only the lines where the options differ: green for what this option gains, red for what it costs. Lines that read the same in every option stay neutral. The cost line says the price in plain words, build cost included only where it differs ("type checker only" vs "type checker, code generator and runtime").
+4. **Why now.** One sentence: which later topics this answer unlocks.
+5. **Recommendation and one question.** What you would pick, with at most two reasons, then a single question phrased as the trade-off. Every reason points at a line the card shows.
 
-Identifiers live only inside the story lines, as code the user would write. Every other line of the card (scenario, cost, why now, recommendation) names things in plain words: no function or constant names, no issue numbers, no file paths.
+Identifiers live only inside the option lines, as code. Every other line of the card names things in plain words: no function or constant names, no issue numbers, no file paths.
 
-The card is the whole turn. Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its layout, styles and toggle script, replace the content. "Why now" and "Recommendation" stay label rows as there; the question closes the card. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The chat text below the card is two lines: the topic header and the question, repeated from the card. The first topic's turn also carries the agenda: one short title per line, no commentary. Interactivity serves understanding: a toggle that replays the scenario under each option, a slider that moves a threshold. The user answers in chat. The markdown card (the same story per option as a short list, or an ASCII timeline) is for hosts with no HTML renderer.
+Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its layout and styles, replace the content. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The card is static: a toggle or tab hides the comparison behind a click. Add interaction only when a static card cannot show the problem, such as a slider over a threshold whose effect the user needs to feel. The markdown card (the same blocks as short lists) is for hosts with no HTML renderer.
+
+The card is the whole turn. The chat text below it is one line: the question, repeated from the card. The user answers in chat.
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when `html_preview` reports a `contentHeight` of at most 600 at the default width, and the user could restate the problem from the card alone, without your earlier turns. Over 600: cut words, never the picture.
+Done when `html_preview` reports a `contentHeight` of at most 650 at the default width, and the user could restate the problem from the card alone, without your earlier turns. Over 650: cut words, never the option lines.
 
 ### 3. Propose closing
 
