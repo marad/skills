@@ -58,7 +58,7 @@ Colour: `--success` and `--destructive` colour only the `+` and `−` glyphs; op
 
 Plain words everywhere outside the mono lines: no function or constant names, no issue numbers, no file paths. No tables, no toggles or tabs; add interaction only when a static card cannot show the problem, such as a slider over a threshold.
 
-Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and structure, replace the content. In T3 Code the HTML tools are `mcp__t3-code__html_preview` and `mcp__t3-code__html_render`, often deferred: load them with ToolSearch, preview, then render, passing the page inline as `html`. The markdown card (the same parts as short lines) is for hosts with no HTML renderer.
+Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and structure, replace the content. In T3 Code the tool is `mcp__t3-code__html_render`, often deferred: load it with ToolSearch and render the page directly, passing it inline as `html` with `height` 500; the frame fits itself to the content. Skip `html_preview`: the fixed template and the limits above already decide the layout. The markdown card (the same parts as short lines) is for hosts with no HTML renderer.
 
 **The agenda frame.** The host shows rendered frames above the chat text, in call order. So on the first topic, and whenever the agenda changes, render the agenda as its own frame *before* the card, from `agenda-example.html`: a vertical numbered list, the current topic bold, closed topics muted, and at most one plain line per topic added or dropped. Later topics with an unchanged agenda get no agenda frame.
 
@@ -66,7 +66,7 @@ The frames are the whole turn. The chat text below them is one line: "Temat X/Y:
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when `html_preview` reports a card `contentHeight` of at most 580 at the default width, every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the shared example shows an outcome, every `+`/`−` carries a count, a case or code, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. Over 580: cut context and `+`/`−` words, never the result lines.
+Done when every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the shared example shows an outcome, every `+`/`−` carries a count, a case or code, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. When the card runs long, cut context and `+`/`−` words, never the result lines.
 
 ### 3. Propose closing
 
