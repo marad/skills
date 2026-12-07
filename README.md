@@ -10,6 +10,7 @@ Personal Claude Code skills.
 - **`review-until-clean/`** — Thin wrapper that runs `/loop /code-review --fix` until there are no material findings left in the diff. Saves re-typing the command.
 - **`qa-loop/`** — Adversarial manual QA looped until clean. Each round a fresh tester subagent runs the change through its real interface (or a throwaway harness), tries to break it and hunts regressions; the author fixes every bug the tester reproduced.
 - **`prune-comments/`** — Prunes the comments an agent left behind in a change: paraphrase of the code, cross-references, ticket numbers, positional narration. Runs on the branch before review, on the comment lines that branch added.
+- **`grilling/`** — Alias for `grill-docs`, so skills that call `grilling` (e.g. Matt Pocock's `wayfinder`) get `grill-docs` instead.
 
 ## Third-party skills
 
