@@ -1,7 +1,6 @@
 ---
 name: grill-docs
 description: Relentless one-question-at-a-time interview that stress-tests a plan or design, shows each problem as a visual card, and records ADRs and glossary as it goes.
-disable-model-invocation: true
 ---
 
 Interview the user relentlessly about the plan until you reach a shared understanding. Before the first question, call the Skill tool for `elicit` (how each question is put: one topic per turn, opened with a card) and `domain-modeling` (the glossary and ADRs you write as decisions land).
