@@ -39,34 +39,23 @@ Stay on the current topic by default, but follow the thread, not the list:
 
 ### The card
 
-The user can only decide once they see the problem the decision solves and what each answer costs. The card shows one decision as a **picture of the problem**: the case drawn in its own domain, with each option drawn as the same picture after the change. Text explains what the picture cannot. Everything is visible at once; the card is static.
+The user decides well only once they understand three things: the situation the decision is about, what goes wrong or stays open in it, and what each answer changes, for whom. The card gives them that in one view, with your recommendation. Before building it, name the problem to yourself in one sentence; the card shows that problem.
 
-Parts, top to bottom:
+- **Draw what has a shape.** Time, a flow between parts, states, a data structure, a screen: draw it, and draw each option as the same thing after the change, so the difference is seen before it is read. Text placed in boxes is not a drawing. A problem with no shape gets a short concrete example instead.
+- **Colour tells things apart.** Each thing that appears more than once (a path, an actor, a component, a value) gets its own `--chart-N` colour and keeps it in the drawing and in every option, so the eye follows it without reading labels. Colour is visible at a glance: shapes get a light fill in their colour, not only an outline.
+- **Readable size.** The frame is about 730 px wide; text in the drawing appears on screen at the card's body size (16 px), so with a 640-wide `viewBox` it is 14.
+- **Write for someone who was not in your session.** The user has not seen your research, your earlier turns or the code you read. Explain a term they have not used themselves, or leave it out. Describe the situation as it is now.
+- **Consequences in their terms.** Each one says who notices it and what changes for them. What is the same for every option stays off the card.
 
-1. **Counter and title.** "Temat X/Y" in small muted text, then the decision as a question, at most 10 words, large. The options are answers to this question ("Kiedy rezerwujemy ostatnią sztukę?" → "Przy dodaniu do koszyka" / "Przy płatności").
-2. **Context.** At most 3 sentences, no code: what the change gives its user, and why this decision comes up in it. Say it plainly, as to a colleague.
-3. **The picture.** One concrete case drawn in the shape the problem already has: a timeline, a flow between components, states and transitions, a tree, a data shape, a screen before and after. Real values, not placeholders. It shows the outcome when nobody decides: what goes wrong today, or what the change leaves open. Text in the picture is short labels and values. Draw it with inline SVG or HTML boxes. Only a problem with no shape at all (a name, a wording) falls back to a mono block of at most two lines with the same input and outcome.
-4. **Options.** Two or three, at most four, each in its own box:
-   - name, at most 6 words, phrased as an answer to the title;
-   - the picture under this option, cut to the rows or parts that change, so the difference is seen before it is read;
-   - consequences, one sentence each, marked `✓` or `✗`. Each says **who notices** (a user, a reader, a developer, another system) and **what changes for them**: what they see, what they can do, what stops working, how much work it adds. A number appears only when it says how often that happens. A consequence that reads the same in every option goes nowhere; the comparison lives in what differs.
-5. **Recommendation.** One or two sentences starting "Polecam X.", pointing at the picture or a consequence on the card. When the answer unlocks or removes a later topic, add that as one clause here.
+Before rendering, read the card as that user: can they say what is at stake and what each option costs, without your earlier turns? Whatever needs your context to make sense is not done.
 
-**Terms.** A term the user has not used in this conversation (from the code, or from your own earlier turns) is explained where it appears, in a short clause or as a label in the picture, or it leaves the card. Terms the user used stay unexplained.
-
-Colour: the same thing keeps the same `--chart-N` colour in the problem picture and in every option. `--success` and `--destructive` colour only the `✓` and `✗` glyphs; option text stays in the foreground colour, so no option reads as "the red one". `--primary` marks only the recommendation: the recommended option's left border, its "polecam" badge, and the "Polecam X." label.
-
-Outside picture labels and mono lines: no function or constant names, no issue numbers, no file paths. No tables, no toggles or tabs; add interaction only when a static card cannot show the problem, such as a slider over a threshold.
-
-Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and part order, draw a new picture for the problem at hand. In T3 Code the tool is `mcp__t3-code__html_render`, often deferred: load it with ToolSearch and render the page directly, passing it inline as `html` with `height` 800; the frame fits itself to the content. The markdown card (the same parts, the picture as a short mono sketch) is for hosts with no HTML renderer.
+Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. `card-example.html` next to this file gives the frame: counter "Temat X/Y", the decision as a question, context, one box per option with its `✓`/`✗` consequences, the recommendation. `--success` and `--destructive` colour only the `✓`/`✗` glyphs; `--primary` marks only the recommendation. In T3 Code the tool is `mcp__t3-code__html_render`, often deferred: load it with ToolSearch and render the page directly, passing it inline as `html` with `height` 800; the frame fits itself to the content. Hosts with no HTML renderer get the same parts in markdown.
 
 **The agenda frame.** The host shows rendered frames above the chat text, in call order. So on the first topic, and whenever the agenda changes, render the agenda as its own frame *before* the card, from `agenda-example.html`: a vertical numbered list, the current topic bold, closed topics muted, and at most one plain line per topic added or dropped. Later topics with an unchanged agenda get no agenda frame.
 
 The frames are the whole turn. The chat text below them is one line: "Temat X/Y: <title>". The user answers in chat.
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
-
-Done when every limit above holds, the text outside picture labels and mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the picture shows a concrete case and its outcome, every option redraws that picture, every consequence names who notices it and what changes for them, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. When the card runs long, cut context and consequence words, never the pictures.
 
 ### 3. Propose closing
 
