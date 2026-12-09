@@ -39,26 +39,26 @@ Stay on the current topic by default, but follow the thread, not the list:
 
 ### The card
 
-The user can only decide once they see the problem the decision solves. The card shows one decision so that within ten seconds the user knows what is being decided, why it comes up, how the options differ, and what you recommend. Everything is visible at once; the card is static.
+The user can only decide once they see the problem the decision solves and what each answer costs. The card shows one decision as a **picture of the problem**: the case drawn in its own domain, with each option drawn as the same picture after the change. Text explains what the picture cannot. Everything is visible at once; the card is static.
 
 Parts, top to bottom:
 
 1. **Counter and title.** "Temat X/Y" in small muted text, then the decision as a question, at most 10 words, large. The options are answers to this question ("Kiedy rezerwujemy ostatnią sztukę?" → "Przy dodaniu do koszyka" / "Przy płatności").
-2. **Context.** At most two sentences, 35 words, no code: what the change gives its user (what they can write or will see once it lands), and why this decision comes up in it. Say it plainly, as to a colleague; no invented people, no tour of the internals.
-3. **Shared example.** One mono block, at most two lines: the input every option runs on, and its outcome when nobody decides: what happens today, or what the change does to it (`r is Ok` → rejected, `Ok` needs 1 type argument). The outcome is the problem; an input without one is not an example.
-4. **Options.** Two or three, at most four, each exactly four lines:
+2. **Context.** At most 3 sentences, no code: what the change gives its user, and why this decision comes up in it. Say it plainly, as to a colleague.
+3. **The picture.** One concrete case drawn in the shape the problem already has: a timeline, a flow between components, states and transitions, a tree, a data shape, a screen before and after. Real values, not placeholders. It shows the outcome when nobody decides: what goes wrong today, or what the change leaves open. Text in the picture is short labels and values. Draw it with inline SVG or HTML boxes. Only a problem with no shape at all (a name, a wording) falls back to a mono block of at most two lines with the same input and outcome.
+4. **Options.** Two or three, at most four, each in its own box:
    - name, at most 6 words, phrased as an answer to the title;
-   - result: the shared example under this option, mono, at most 50 characters;
-   - `+` line, at most 12 words;
-   - `−` line, at most 12 words.
-   Every `+`/`−` is concrete: a count ("40 checks in the standard library"), a named case ("a value of type `any`"), or a short mono fragment. A line you cannot make concrete is a guess: look the fact up, or drop the line. A line that would read the same in every option goes nowhere; the comparison lives in what differs. Implementation cost goes in a `+`/`−` line, in plain words, only where it differs between options.
-5. **Recommendation.** One sentence, at most 25 words, starting "Polecam X." Its reason points at a line on the card (the example or a `+`/`−` line). The fact it rests on (a language rule, a runtime property, a count) is itself on the card, in the context, the example or a `+`/`−` line. When the answer unlocks or removes a later topic, add that as one clause here.
+   - the picture under this option, cut to the rows or parts that change, so the difference is seen before it is read;
+   - consequences, one sentence each, marked `✓` or `✗`. Each says **who notices** (a user, a reader, a developer, another system) and **what changes for them**: what they see, what they can do, what stops working, how much work it adds. A number appears only when it says how often that happens. A consequence that reads the same in every option goes nowhere; the comparison lives in what differs.
+5. **Recommendation.** One or two sentences starting "Polecam X.", pointing at the picture or a consequence on the card. When the answer unlocks or removes a later topic, add that as one clause here.
 
-Colour: `--success` and `--destructive` colour only the `+` and `−` glyphs; option text stays in the foreground colour, so no option reads as "the red one". `--primary` marks only the recommendation: the recommended option's left border, its "polecam" badge, and the "Polecam X." label.
+**Terms.** A term the user has not used in this conversation (from the code, or from your own earlier turns) is explained where it appears, in a short clause or as a label in the picture, or it leaves the card. Terms the user used stay unexplained.
 
-Plain words everywhere outside the mono lines: no function or constant names, no issue numbers, no file paths. No tables, no toggles or tabs; add interaction only when a static card cannot show the problem, such as a slider over a threshold.
+Colour: the same thing keeps the same `--chart-N` colour in the problem picture and in every option. `--success` and `--destructive` colour only the `✓` and `✗` glyphs; option text stays in the foreground colour, so no option reads as "the red one". `--primary` marks only the recommendation: the recommended option's left border, its "polecam" badge, and the "Polecam X." label.
 
-Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and structure, replace the content. In T3 Code the tool is `mcp__t3-code__html_render`, often deferred: load it with ToolSearch and render the page directly, passing it inline as `html` with `height` 500; the frame fits itself to the content. Skip `html_preview`: the fixed template and the limits above already decide the layout. The markdown card (the same parts as short lines) is for hosts with no HTML renderer.
+Outside picture labels and mono lines: no function or constant names, no issue numbers, no file paths. No tables, no toggles or tabs; add interaction only when a static card cannot show the problem, such as a slider over a threshold.
+
+Whenever the host can render HTML inline, the card is an HTML page, however familiar the topic. Build it from `card-example.html` next to this file: keep its styles and part order, draw a new picture for the problem at hand. In T3 Code the tool is `mcp__t3-code__html_render`, often deferred: load it with ToolSearch and render the page directly, passing it inline as `html` with `height` 800; the frame fits itself to the content. The markdown card (the same parts, the picture as a short mono sketch) is for hosts with no HTML renderer.
 
 **The agenda frame.** The host shows rendered frames above the chat text, in call order. So on the first topic, and whenever the agenda changes, render the agenda as its own frame *before* the card, from `agenda-example.html`: a vertical numbered list, the current topic bold, closed topics muted, and at most one plain line per topic added or dropped. Later topics with an unchanged agenda get no agenda frame.
 
@@ -66,7 +66,7 @@ The frames are the whole turn. The chat text below them is one line: "Temat X/Y:
 
 Every topic opens with the full card. Follow-up questions inside an open topic, about a problem the card already showed, take one line.
 
-Done when every limit above holds, the text outside mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the shared example shows an outcome, every `+`/`−` carries a count, a case or code, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. When the card runs long, cut context and `+`/`−` words, never the result lines.
+Done when every limit above holds, the text outside picture labels and mono lines (agenda frame included) carries no `#123`, no ADR or PR number, no file name and no ALL_CAPS constant, the picture shows a concrete case and its outcome, every option redraws that picture, every consequence names who notices it and what changes for them, and the user could restate the decision and weigh each option's price from the card alone, without your earlier turns. When the card runs long, cut context and consequence words, never the pictures.
 
 ### 3. Propose closing
 

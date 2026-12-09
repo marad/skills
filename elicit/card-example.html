@@ -1,20 +1,21 @@
 <style>
-.c{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:grid;gap:12px;font-family:var(--font-sans);font-size:14px;line-height:1.45;color:var(--foreground)}
+.c{display:grid;gap:14px;font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--foreground)}
 .cnt{font-size:12px;color:var(--muted-foreground)}
 h3{margin:2px 0 0;font-size:18px;line-height:1.3;font-weight:650}
-.ctx{margin:0}
-.m{font:13px var(--font-mono);white-space:nowrap}
-.m .a{color:var(--muted-foreground);padding:0 8px}
-.ex{background:var(--background);border-radius:var(--radius);padding:7px 12px}
-.opts{display:grid;gap:8px}
-.opt{border:1px solid var(--border);border-left:3px solid var(--border);border-radius:var(--radius);padding:8px 14px;display:grid;gap:2px}
+p{margin:0}
+.lbl{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--font-mono);font-size:12px;fill:var(--foreground)}
+svg .mut{fill:var(--muted-foreground)}
+svg .in{fill:var(--background);font-weight:700}
+.opt{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:grid;gap:8px}
 .opt.rec{border-left-color:var(--primary)}
-.opt h4{margin:0 0 2px;font-size:14px;font-weight:650;display:flex;gap:8px;align-items:center}
+.opt h4{margin:0;font-size:14px;font-weight:650;display:flex;gap:8px;align-items:center}
 .badge{font-size:11px;font-weight:600;color:var(--primary);border:1px solid var(--primary);border-radius:999px;padding:0 7px}
-.pm{display:grid;grid-template-columns:16px 1fr}
-.pm i{font-style:normal;font-weight:700}
-.plus i{color:var(--success)} .minus i{color:var(--destructive)}
-.recl{border-top:1px solid var(--border);padding-top:10px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+li{display:grid;grid-template-columns:18px 1fr}
+li i{font-style:normal;font-weight:700}
+.ok i{color:var(--success)} .bad i{color:var(--destructive)}
 .recl b{color:var(--primary)}
 </style>
 <div class="c">
@@ -22,21 +23,60 @@ h3{margin:2px 0 0;font-size:18px;line-height:1.3;font-weight:650}
   <div class="cnt">Temat 3/4</div>
   <h3>Kiedy rezerwujemy ostatnią sztukę towaru?</h3>
  </div>
- <p class="ctx">Budujemy koszyk sklepu. Gdy dwóch klientów chce tej samej ostatniej sztuki, jeden przegra. Decydujemy, kiedy się o tym dowie.</p>
- <div class="m ex">stan: 1 sztuka<span class="a">;</span>10:00 klient 1 i klient 2 dodają ją do koszyka</div>
- <div class="opts">
-  <div class="opt rec">
-   <h4>A. Przy dodaniu do koszyka <span class="badge">polecam</span></h4>
-   <div class="m">10:00 klient 2<span class="a">→</span>„brak towaru”</div>
-   <div class="pm plus"><i>+</i><span>przegrany wie od razu</span></div>
-   <div class="pm minus"><i>−</i><span>porzucony koszyk blokuje sztukę na 15 minut</span></div>
-  </div>
-  <div class="opt">
-   <h4>B. Przy płatności</h4>
-   <div class="m">10:06 klient 2 płaci<span class="a">→</span>odmowa</div>
-   <div class="pm plus"><i>+</i><span>porzucony koszyk nie blokuje żadnej sztuki</span></div>
-   <div class="pm minus"><i>−</i><span>przegrany dowiaduje się po wpisaniu karty</span></div>
-  </div>
+ <p>Budujemy koszyk sklepu. Gdy dwóch klientów chce tej samej ostatniej sztuki, jeden z nich jej nie dostanie. Decydujemy, w którym momencie się o tym dowie.</p>
+
+ <div>
+  <div class="lbl">Dziś: nikt nie rezerwuje</div>
+  <svg viewBox="0 0 640 112">
+   <text x="110" y="12" class="mut">10:00</text><text x="352" y="12" class="mut">10:05</text><text x="404" y="12" class="mut">10:06</text>
+   <text x="0" y="35" class="mut">magazyn</text>
+   <rect x="110" y="22" width="260" height="18" rx="3" fill="var(--chart-1)"/>
+   <text x="240" y="35" text-anchor="middle" class="in">1 szt.</text>
+   <text x="378" y="35">0 szt., a klient 2 też zapłaci</text>
+   <text x="0" y="67">klient 1</text>
+   <rect x="110" y="54" width="260" height="18" rx="3" fill="var(--chart-2)"/>
+   <text x="240" y="67" text-anchor="middle" class="in">w koszyku</text>
+   <text x="378" y="67">płaci ✓</text>
+   <text x="0" y="99">klient 2</text>
+   <rect x="110" y="86" width="312" height="18" rx="3" fill="var(--chart-3)"/>
+   <text x="266" y="99" text-anchor="middle" class="in">w koszyku</text>
+   <text x="430" y="99">płaci ✓, towaru nie ma</text>
+  </svg>
  </div>
- <div class="recl"><b>Polecam A.</b> Kwadrans blokady boli mniej niż odmowa po wpisaniu karty. Przy A dochodzi temat 4: jak długo trzymać rezerwację.</div>
+
+ <div class="opt rec">
+  <h4>A. Przy dodaniu do koszyka <span class="badge">polecam</span></h4>
+  <svg viewBox="0 0 640 50">
+   <text x="0" y="13">klient 1</text>
+   <rect x="110" y="0" width="260" height="18" rx="3" fill="var(--chart-2)"/>
+   <text x="240" y="13" text-anchor="middle" class="in">sztuka zarezerwowana</text>
+   <text x="378" y="13">płaci ✓</text>
+   <text x="0" y="45">klient 2</text>
+   <text x="110" y="45">10:00 „brak towaru”</text>
+  </svg>
+  <ul>
+   <li class="ok"><i>✓</i><span>Klient 2 widzi brak towaru od razu, zanim zacznie płacić.</span></li>
+   <li class="bad"><i>✗</i><span>Gdy klient porzuci koszyk, inni przez 15 minut widzą „brak towaru”, choć sztuka leży w magazynie.</span></li>
+  </ul>
+ </div>
+
+ <div class="opt">
+  <h4>B. Przy płatności</h4>
+  <svg viewBox="0 0 640 50">
+   <text x="0" y="13">klient 1</text>
+   <rect x="110" y="0" width="260" height="18" rx="3" fill="var(--chart-2)"/>
+   <text x="240" y="13" text-anchor="middle" class="in">w koszyku</text>
+   <text x="378" y="13">płaci ✓</text>
+   <text x="0" y="45">klient 2</text>
+   <rect x="110" y="32" width="312" height="18" rx="3" fill="var(--chart-3)"/>
+   <text x="266" y="45" text-anchor="middle" class="in">w koszyku</text>
+   <text x="430" y="45">płaci → odmowa</text>
+  </svg>
+  <ul>
+   <li class="ok"><i>✓</i><span>Porzucony koszyk nie zabiera sztuki innym klientom.</span></li>
+   <li class="bad"><i>✗</i><span>Klient 2 dowiaduje się o braku dopiero po wpisaniu danych karty.</span></li>
+  </ul>
+ </div>
+
+ <p class="recl"><b>Polecam A.</b> Kwadrans blokady boli mniej niż odmowa po wpisaniu karty. Przy A dochodzi temat 4: jak długo trzymać rezerwację.</p>
 </div>
