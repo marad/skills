@@ -71,7 +71,9 @@ depend on each other.
 This is IOSP at block level: logic blocks operate, integration blocks integrate.
 
 - **Reads arrive as arguments.** The integration block reads first and passes
-  the values in, including the current time and random values.
+  the values in, including the current time and random values. When reads are
+  expensive, read first what can already settle the decision, and the rest only
+  if it is still needed.
 - **Effects leave as data.** The logic returns what should happen, and the
   integration block hands it to an effect block.
 - **Further reads are the exception.** When only the decision itself shows what
@@ -107,7 +109,8 @@ clock or randomness.
 
 In an existing program, start the check with a list of the known violations.
 The list may only shrink: new code follows the rules, and old code joins block
-by block, without changing what the program does.
+by block, without changing what the program does. Check that by running the old
+and the new version on the same inputs, including requests that fail.
 
 ## Choosing blocks
 
