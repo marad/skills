@@ -34,9 +34,9 @@ does and what its author wants, so settle that per program.
 Kinds of blocks:
 
 - **Logic block**: makes decisions. It is deterministic and does no direct I/O;
-  it may own in-memory state.
-- **Effect block**: touches the world (OS, files, network, database, clock, UI).
-  It is thin and makes no business decisions.
+  it may own in-memory state. It may use libraries that only compute on data.
+- **Effect block**: touches the world (OS, files, network, database, clock,
+  randomness, UI). It is thin and makes no business decisions.
 - **Integration block**: runs a use case by passing data between logic and
   effect blocks. It decides nothing itself.
 - **Subprogram**: holds a whole feature, decisions together with the effects
@@ -71,12 +71,13 @@ depend on each other.
 This is IOSP at block level: logic blocks operate, integration blocks integrate.
 
 - **Reads arrive as arguments.** The integration block reads first and passes
-  the values in, including the current time.
+  the values in, including the current time and random values.
 - **Effects leave as data.** The logic returns what should happen, and the
   integration block hands it to an effect block.
-- **A port is the fallback.** When only the decision itself shows what to read
-  next, the logic block declares a narrow interface for it, and the composition
-  root supplies the implementation.
+- **Further reads are the exception.** When only the decision itself shows what
+  to read next, the logic either returns the question as data and is called
+  again with the answer, or declares a narrow interface that the composition
+  root implements.
 
 ### 4. Dependencies arrive through the factory
 
@@ -100,7 +101,13 @@ like the original.
 A violation of rules 1-3 fails the build. Use the compiler's visibility rules
 where they are enough and an architecture test, such as ArchUnit on the JVM,
 where they are not. Take a ready tool for the stack and write only the checks it
-lacks. Add the check together with the first block.
+lacks. Add the check together with the first block. It also covers what logic
+blocks and the shared kernel use from outside the program, such as files, the
+clock or randomness.
+
+In an existing program, start the check with a list of the known violations.
+The list may only shrink: new code follows the rules, and old code joins block
+by block, without changing what the program does.
 
 ## Choosing blocks
 
@@ -121,7 +128,8 @@ that does one thing is fine; size alone is no reason to split.
 - **Nest** when a block does one job but its inside has become hard to follow:
   divide its `internal` into inner blocks and leave the facade as it was. Prefer
   this to adding top-level blocks. A logic block contains only logic blocks, an
-  effect block only effect blocks, a subprogram any kind. The inside may have
+  effect block only effect blocks, a subprogram any kind. An integration block
+  may contain logic blocks for decisions that only it needs. The inside may have
   its own shared kernel, built on the outer one. Outside the block around it, an
   inner block may use only what both its own kind and that block may use.
 - **Use a subprogram** when logic and effects serve a single feature and the
